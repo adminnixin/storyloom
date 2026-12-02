@@ -1,0 +1,44 @@
+# How chapters are recognised and named, per book language.
+#
+#   split: lines that start a new chapter when you import a manuscript
+#          (storyloom import). Unicode regular expressions, matched against
+#          each line on its own (trimmed), case-sensitive. --split overrides them.
+#   title: the heading used in exports for a chapter that has none of its own.
+#          {n} is the chapter number.
+#
+# "all" applies to every language and is tried first. A language is found by
+# its tag: zh-Hans uses "zh-Hans" if present, else "zh". Add any language you need.
+all:
+  split:
+    - '^#\s+\S'                                # a Markdown level-1 heading
+  title: "{n}"
+
+en:
+  split:
+    - '^(?:Chapter|CHAPTER)\s+(?:\d+|[IVXLC]+|[A-Za-z]+(?:-[a-z]+)?)\b'
+  title: "Chapter {n}"
+
+zh:
+  split:
+    - '^第[\p{N}零〇一二三四五六七八九十百千两]+[章回]'
+  title: "第{n}章"
+
+ja:
+  split:
+    - '^第[\p{N}〇一二三四五六七八九十百千]+[章話]'
+  title: "第{n}章"
+
+es:
+  split:
+    - '^(?:Capítulo|CAPÍTULO)\s+(?:\d+|[IVXLC]+|\p{L}+)\b'
+  title: "Capítulo {n}"
+
+ru:
+  split:
+    - '^(?:Глава|ГЛАВА)\s+(?:\d+|[IVXLC]+|\p{L}+)'
+  title: "Глава {n}"
+
+ar:
+  split:
+    - '^(?:الفصل|الباب)\s+\S+'
+  title: "الفصل {n}"

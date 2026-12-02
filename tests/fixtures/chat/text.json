@@ -1,0 +1,14 @@
+{
+  "id": "chatcmpl-0001",
+  "object": "chat.completion",
+  "created": 1760000000,
+  "model": "test-model",
+  "choices": [
+    {
+      "index": 0,
+      "message": { "role": "assistant", "content": "El faro seguía encendido.", "refusal": null },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": { "prompt_tokens": 40, "completion_tokens": 8, "total_tokens": 48 }
+}

@@ -1,0 +1,3 @@
+# API keys for this project. This file is in .gitignore: never commit it.
+# Each name must match an `apiKeyEnv` value in storyloom.config.yaml.
+OPENAI_API_KEY=

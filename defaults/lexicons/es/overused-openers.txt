@@ -1,0 +1,8 @@
+# Palabras que no conviene usar al principio de muchas frases. Una por línea.
+de repente
+entonces
+y entonces
+sin embargo
+mientras tanto
+en ese momento
+de pronto

@@ -1,0 +1,61 @@
+# What the Ask agent is told about each tool (storyloom ask). Edit the wording freely.
+# The tool names and their arguments are fixed by code; every argument is listed here.
+# "book" is always a book id, or null when the project has only one book.
+
+list_books:
+  description: Lists the books in the project with their language, mode and number of chapters.
+  arguments: {}
+
+book_status:
+  description: Shows one book's settings, progress, target length and the titles of its chapters.
+  arguments:
+    book: The book id, or null for the only book.
+
+read_chapter:
+  description: Returns the text of one committed chapter.
+  arguments:
+    book: The book id, or null for the only book.
+    chapter: The chapter number.
+
+read_bible:
+  description: Returns one bible file (the author's canon), or the list of bible files when file is null.
+  arguments:
+    book: The book id, or null for the only book.
+    file: A bible file such as "premise.md" or "characters/mira.md", or null to list them.
+
+show_state:
+  description: Shows the tracked story state, one part at a time.
+  arguments:
+    book: The book id, or null for the only book.
+    part: "characters (who, where, what they know and carry), threads (open and resolved plot threads), timeline (events), facts (objects, places, rules), or summaries (chapter and arc summaries)."
+
+search:
+  description: Searches the committed chapters and the story state for passages and facts that match a query.
+  arguments:
+    book: The book id, or null for the only book.
+    query: Words to search for (names, places, objects, events).
+
+write_chapter:
+  description: Writes the book's next chapter with the normal pipeline (plan, draft, audit, review). In assisted mode the author reviews it before it is saved. Costs tokens.
+  arguments:
+    book: The book id, or null for the only book.
+    note: A one-off direction for this chapter, or null.
+
+save_bible:
+  description: Saves a bible file with new text. The author confirms first when the file already has their own text.
+  arguments:
+    book: The book id, or null for the only book.
+    file: The bible file, such as "outline.md" or "characters/mira.md".
+    text: The whole new text of the file, in Markdown, in the book's language.
+
+export_book:
+  description: Exports the committed chapters as one file in books/<id>/exports/.
+  arguments:
+    book: The book id, or null for the only book.
+    format: epub, md or txt.
+
+rollback:
+  description: Removes chapters from the given number on and restores the story state from before it. The removed chapters move to .trash/. The author confirms first.
+  arguments:
+    book: The book id, or null for the only book.
+    chapter: The first chapter to remove.

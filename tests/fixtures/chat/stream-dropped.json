@@ -1,0 +1,4 @@
+[
+  { "id": "chatcmpl-d1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "role": "assistant", "content": "The bridge " }, "finish_reason": null }] },
+  { "id": "chatcmpl-d1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "content": "creaked" }, "finish_reason": null }] }
+]

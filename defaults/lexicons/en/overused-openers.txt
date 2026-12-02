@@ -1,0 +1,11 @@
+# Words or phrases that should not start many sentences. One per line.
+suddenly
+then
+and then
+just then
+meanwhile
+however
+in that moment
+at that moment
+with a sigh
+somehow

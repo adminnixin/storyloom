@@ -1,0 +1,26 @@
+# Prompts the LLM layer itself uses. Edit them freely, but keep the {{placeholders}}.
+# A project can override single entries in its own prompts/llm.yaml.
+
+# Sent when an answer was cut off by the token limit.
+continue: >-
+  Your previous reply was cut off. Continue exactly where it stopped.
+  Do not repeat anything, do not summarize, and do not add any preamble.
+
+# Added to the system prompt when the model must reply with JSON.
+jsonInstructions: |-
+  Reply with one JSON value that matches this JSON Schema.
+  Output only the JSON: no explanation, no comments and no code fences.
+  {{schema}}
+
+# Sent once when a JSON reply did not validate.
+jsonRepair: |-
+  Your previous reply was not valid. These problems were found:
+  {{errors}}
+
+  Reply again with only the corrected JSON value. It must match this JSON Schema:
+  {{schema}}
+
+# Used by `storyloom doctor` to test a provider.
+probeText: Reply with the single word OK.
+probeJson: Reply with a JSON object whose "ok" field is true.
+probeTools: Call the report tool with ok set to true. Do not write any text.

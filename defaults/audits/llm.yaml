@@ -1,0 +1,19 @@
+# What the auditor agent checks. Add, remove or reword dimensions freely;
+# every *.yaml file in audits/ is read, in name order.
+dimensions:
+  - id: knowledge
+    description: A character knows, mentions or acts on something they never witnessed or were told (a knowledge leak).
+  - id: continuity
+    description: Objects, locations, injuries, time of day and the order of events must match the story state.
+  - id: intent
+    description: The chapter follows its plan, includes every must-include item and avoids every must-avoid item.
+  - id: threads
+    description: Open threads are not forgotten, contradicted or resolved too early.
+  - id: voice
+    description: Each character speaks and thinks like their card.
+  - id: pov
+    description: Point of view and tense stay as the style guide sets them.
+  - id: pacing
+    description: Scenes neither rush past what matters nor drag on what does not.
+  - id: emotion
+    description: Emotional reactions follow from what happened and from who the characters are.

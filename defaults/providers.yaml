@@ -1,0 +1,108 @@
+# Provider presets: shortcuts for `storyloom provider add <preset>` and the app's
+# "Add provider" list. Each one is copied into storyloom.config.yaml when you add it,
+# so you can change anything afterwards. Add your own presets here.
+#
+# No model names here on purpose: models are fetched from the provider
+# (`storyloom models fetch <provider>`), because every account sees different ones.
+# Base URLs were checked against each vendor's docs in October 2026; if one moved,
+# fix it here or in your config.
+
+presets:
+  openai:
+    label: OpenAI
+    baseURL: https://api.openai.com/v1
+    api: responses
+    apiKeyEnv: OPENAI_API_KEY
+    keyURL: https://platform.openai.com/api-keys
+  deepseek:
+    label: DeepSeek
+    baseURL: https://api.deepseek.com
+    api: chat
+    apiKeyEnv: DEEPSEEK_API_KEY
+    keyURL: https://platform.deepseek.com/api_keys
+  openrouter:
+    label: OpenRouter
+    baseURL: https://openrouter.ai/api/v1
+    api: chat
+    apiKeyEnv: OPENROUTER_API_KEY
+    keyURL: https://openrouter.ai/keys
+  siliconflow:
+    label: SiliconFlow
+    baseURL: https://api.siliconflow.cn/v1
+    api: chat
+    apiKeyEnv: SILICONFLOW_API_KEY
+    keyURL: https://cloud.siliconflow.cn/account/ak
+  moonshot:
+    label: Moonshot (Kimi)
+    baseURL: https://api.moonshot.cn/v1
+    api: chat
+    apiKeyEnv: MOONSHOT_API_KEY
+    keyURL: https://platform.moonshot.cn/console/api-keys
+  dashscope:
+    label: Qwen (Alibaba DashScope)
+    baseURL: https://dashscope.aliyuncs.com/compatible-mode/v1
+    api: chat
+    apiKeyEnv: DASHSCOPE_API_KEY
+    keyURL: https://bailian.console.aliyun.com/
+  zhipu:
+    label: Zhipu GLM
+    baseURL: https://open.bigmodel.cn/api/paas/v4
+    api: chat
+    apiKeyEnv: ZHIPU_API_KEY
+    keyURL: https://open.bigmodel.cn/usercenter/apikeys
+  volcengine:
+    label: Volcengine Ark (Doubao)
+    baseURL: https://ark.cn-beijing.volces.com/api/v3
+    api: chat
+    apiKeyEnv: ARK_API_KEY
+    keyURL: https://console.volcengine.com/ark
+  groq:
+    label: Groq
+    baseURL: https://api.groq.com/openai/v1
+    api: chat
+    apiKeyEnv: GROQ_API_KEY
+    keyURL: https://console.groq.com/keys
+  gemini:
+    label: Google Gemini
+    baseURL: https://generativelanguage.googleapis.com/v1beta/openai/
+    api: chat
+    apiKeyEnv: GEMINI_API_KEY
+    keyURL: https://aistudio.google.com/apikey
+  mistral:
+    label: Mistral
+    baseURL: https://api.mistral.ai/v1
+    api: chat
+    apiKeyEnv: MISTRAL_API_KEY
+    keyURL: https://console.mistral.ai/api-keys
+  xai:
+    label: xAI
+    baseURL: https://api.x.ai/v1
+    api: auto
+    apiKeyEnv: XAI_API_KEY
+    keyURL: https://console.x.ai/
+  ollama:
+    label: Ollama (local)
+    baseURL: http://localhost:11434/v1
+    api: chat
+    apiKeyEnv: null
+    capabilities: { jsonSchema: false, jsonObject: true, reasoningEffort: false, maxTokensParam: max_tokens }
+  lmstudio:
+    label: LM Studio (local)
+    baseURL: http://localhost:1234/v1
+    api: chat
+    apiKeyEnv: null
+  llamacpp:
+    label: llama.cpp server (local)
+    baseURL: http://localhost:8080/v1   # the usual port; check your llama-server --port
+    api: chat
+    apiKeyEnv: null
+  vllm:
+    label: vLLM (local)
+    baseURL: http://localhost:8000/v1
+    api: chat
+    apiKeyEnv: null
+  custom:
+    label: Other OpenAI-compatible server
+    baseURL: https://your-provider.example/v1
+    api: auto
+    apiKeyEnv: MY_PROVIDER_KEY

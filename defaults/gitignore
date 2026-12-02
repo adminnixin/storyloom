@@ -1,0 +1,4 @@
+# API keys. Never commit this file.
+.env
+# Storyloom caches (provider capabilities and similar).
+.storyloom/

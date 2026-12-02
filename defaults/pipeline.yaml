@@ -1,0 +1,17 @@
+# The chapter pipeline. Steps run top to bottom.
+#   agent: runs an agent from agents/<id>.md
+#   run:   runs a built-in code step (no LLM)
+#   when:  a named condition; the step is skipped when it is false
+steps:
+  - { id: plan,    agent: planner }
+  - { id: compose, run: compose }                 # code, no LLM
+  - { id: draft,   agent: writer }
+  - { id: length,  run: length-check, onFail: normalize }
+  - { id: audit,   agent: auditor, with: [deterministic-audit] }
+  - { id: revise,  agent: reviser, when: hasBlockingIssues, loop: { backTo: audit, max: 1 } }
+  - { id: extract, agent: observer }
+  - { id: settle,  run: settle }                  # validate + stage the state delta
+  - { id: summarize, agent: summarizer }          # chapter summary, for later chapters
+  - { id: rollup,  agent: summarizer-arc, when: arcComplete }   # arc + book summary
+  - { id: gate,    run: human-gate, when: modeIsAssisted }
+  - { id: commit,  run: commit }                  # atomic

@@ -1,0 +1,10 @@
+[
+  { "id": "chatcmpl-s1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "role": "assistant", "content": "" }, "finish_reason": null }] },
+  { "id": "chatcmpl-s1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "reasoning_content": "Hidden reasoning." }, "finish_reason": null }] },
+  { "id": "chatcmpl-s1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "content": "<thi" }, "finish_reason": null }] },
+  { "id": "chatcmpl-s1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "content": "nk>plan</think>\n" }, "finish_reason": null }] },
+  { "id": "chatcmpl-s1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "content": "مرحبا " }, "finish_reason": null }] },
+  { "id": "chatcmpl-s1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "content": "بالعالم" }, "finish_reason": null }] },
+  { "id": "chatcmpl-s1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": {}, "finish_reason": "stop" }] },
+  { "id": "chatcmpl-s1", "object": "chat.completion.chunk", "model": "test-model", "choices": [], "usage": { "prompt_tokens": 9, "completion_tokens": 6, "total_tokens": 15 } }
+]

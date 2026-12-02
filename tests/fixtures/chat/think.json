@@ -1,0 +1,17 @@
+{
+  "id": "chatcmpl-0002",
+  "object": "chat.completion",
+  "model": "local-model",
+  "choices": [
+    {
+      "index": 0,
+      "message": {
+        "role": "assistant",
+        "reasoning_content": "The user wants one line of prose.",
+        "content": "<think>\nShe should sound tired here.\n</think>\n\n她慢慢地关上了门。"
+      },
+      "finish_reason": "stop"
+    }
+  ],
+  "usage": { "prompt_tokens": 12, "completion_tokens": 30, "total_tokens": 42 }
+}

@@ -1,0 +1,44 @@
+{
+  "id": "resp_67c9fdcf37fc8190ba82116e33fb28c507b8b0ad4d0a3cfe",
+  "object": "response",
+  "created_at": 1741290959,
+  "status": "completed",
+  "error": null,
+  "incomplete_details": null,
+  "model": "test-model",
+  "output": [
+    {
+      "id": "rs_67c9fdd04a548190a6b41a1d9e2b0e3a",
+      "type": "reasoning",
+      "summary": [],
+      "encrypted_content": "gAAAAABn-encrypted-reasoning-blob"
+    },
+    {
+      "id": "msg_67c9fdd0a1c08190b8b6f0f5a4f2a0a2",
+      "type": "message",
+      "status": "completed",
+      "role": "assistant",
+      "content": [{ "type": "output_text", "text": "Let me look at the open threads.", "annotations": [] }]
+    },
+    {
+      "id": "fc_67c9fdd0d3e081909c3e1b8f5a6b4c3d",
+      "type": "function_call",
+      "status": "completed",
+      "call_id": "call_12345xyz",
+      "name": "list_threads",
+      "arguments": "{\"open\":true}"
+    },
+    {
+      "id": "fc_67c9fdd0d3e081909c3e1b8f5a6b4c3e",
+      "type": "function_call",
+      "status": "completed",
+      "call_id": "call_67890abc",
+      "name": "read_chapter",
+      "arguments": "{\"chapter\":5}"
+    }
+  ],
+  "parallel_tool_calls": true,
+  "store": false,
+  "tools": [],
+  "usage": { "input_tokens": 291, "output_tokens": 46, "total_tokens": 337 }
+}

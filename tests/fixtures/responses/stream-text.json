@@ -1,0 +1,25 @@
+[
+  { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_s1", "status": "in_progress", "output": [] } },
+  { "type": "response.in_progress", "sequence_number": 1, "response": { "id": "resp_s1", "status": "in_progress", "output": [] } },
+  { "type": "response.output_item.added", "sequence_number": 2, "output_index": 0, "item": { "id": "rs_s1", "type": "reasoning", "summary": [] } },
+  { "type": "response.reasoning_summary_text.delta", "sequence_number": 3, "item_id": "rs_s1", "output_index": 0, "summary_index": 0, "delta": "Hidden reasoning." },
+  { "type": "response.output_item.added", "sequence_number": 4, "output_index": 1, "item": { "id": "msg_c1", "type": "message", "role": "assistant", "phase": "commentary", "status": "in_progress", "content": [] } },
+  { "type": "response.output_text.delta", "sequence_number": 5, "item_id": "msg_c1", "output_index": 1, "content_index": 0, "delta": "Planning first. ", "logprobs": [] },
+  { "type": "response.output_item.added", "sequence_number": 6, "output_index": 2, "item": { "id": "msg_s1", "type": "message", "role": "assistant", "phase": "final_answer", "status": "in_progress", "content": [] } },
+  { "type": "response.output_text.delta", "sequence_number": 7, "item_id": "msg_s1", "output_index": 2, "content_index": 0, "delta": "Mira opened ", "logprobs": [] },
+  { "type": "response.output_text.delta", "sequence_number": 8, "item_id": "msg_s1", "output_index": 2, "content_index": 0, "delta": "the door.", "logprobs": [] },
+  { "type": "response.output_text.done", "sequence_number": 9, "item_id": "msg_s1", "output_index": 2, "content_index": 0, "text": "Mira opened the door.", "logprobs": [] },
+  {
+    "type": "response.completed",
+    "sequence_number": 10,
+    "response": {
+      "id": "resp_s1",
+      "status": "completed",
+      "output": [
+        { "id": "msg_c1", "type": "message", "role": "assistant", "phase": "commentary", "status": "completed", "content": [{ "type": "output_text", "text": "Planning first. ", "annotations": [] }] },
+        { "id": "msg_s1", "type": "message", "role": "assistant", "phase": "final_answer", "status": "completed", "content": [{ "type": "output_text", "text": "Mira opened the door.", "annotations": [] }] }
+      ],
+      "usage": { "input_tokens": 30, "output_tokens": 9, "total_tokens": 39 }
+    }
+  }
+]

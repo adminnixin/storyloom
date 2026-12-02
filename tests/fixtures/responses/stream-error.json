@@ -1,0 +1,5 @@
+[
+  { "type": "response.created", "sequence_number": 0, "response": { "id": "resp_e1", "status": "in_progress", "output": [] } },
+  { "type": "response.output_text.delta", "sequence_number": 1, "item_id": "msg_e1", "output_index": 0, "content_index": 0, "delta": "The ", "logprobs": [] },
+  { "type": "error", "sequence_number": 2, "code": "server_error", "message": "The server had an error while processing your request.", "param": null }
+]

@@ -1,0 +1,8 @@
+dist/
+coverage/
+pnpm-lock.yaml
+# Prompts, templates and docs are hand-formatted; Prettier must not reflow them.
+defaults/
+*.md
+# Fixtures keep one stream event per line so they are easy to read.
+tests/fixtures/

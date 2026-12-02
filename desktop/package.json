@@ -1,0 +1,31 @@
+{
+  "name": "@storyloom/desktop",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Storyloom Studio: the desktop app, built on the same core as the CLI.",
+  "license": "MIT",
+  "type": "module",
+  "main": "dist/main/main.js",
+  "scripts": {
+    "build:core": "pnpm --filter storyloom build",
+    "build": "pnpm build:core && tsc -p tsconfig.main.json && vite build",
+    "start": "pnpm build && electron .",
+    "dev:ui": "vite",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.main.json --noEmit",
+    "package": "node scripts/package.mjs",
+    "release": "pnpm build && node scripts/package.mjs"
+  },
+  "dependencies": {
+    "storyloom": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.1.1",
+    "electron": "44.5.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "vite": "8.3.2"
+  }
+}

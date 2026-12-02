@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+*.log
+.env
+.storyloom/
+release/
+
+# Local secrets, generated artifacts, and editor settings
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx
+/output/
+/.claude/
+/.codex/
+/.agents/
+/.aws/
+/my-writing/

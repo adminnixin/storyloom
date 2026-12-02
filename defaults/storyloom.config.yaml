@@ -1,0 +1,63 @@
+# Storyloom project settings. Every value here is yours to change.
+# Model names below are placeholders: replace them with models your provider offers.
+
+ui:
+  locale: auto                 # app language (menus, messages). auto = your OS language. Change: storyloom lang <tag>
+
+prompts:
+  locale: en                   # language of the prompt pack (not the language of your book)
+
+privacy:
+  store: false                 # Responses API storage. Keep false to stay private.
+
+plugins:
+  enabled: false               # plugins run arbitrary code: enable only if you trust them
+
+providers:
+  openai:
+    baseURL: https://api.openai.com/v1
+    apiKeyEnv: OPENAI_API_KEY  # the NAME of a variable in .env, never the key itself
+    api: responses             # responses | chat | auto
+  local:
+    baseURL: http://localhost:11434/v1   # Ollama. LM Studio uses http://localhost:1234/v1
+    apiKeyEnv: null                      # no key needed
+    api: chat
+    capabilities: { jsonSchema: false, jsonObject: true, reasoningEffort: false, maxTokensParam: max_tokens }
+  # any-compatible:
+  #   baseURL: https://your-provider.example/v1
+  #   apiKeyEnv: MY_PROVIDER_KEY
+  #   api: auto
+  #   maxConcurrent: 2
+  #   extraBody: {}            # vendor-specific options
+
+models:
+  default: { provider: openai, model: "<model-name>" }
+  routes:                      # per-agent overrides; anything unset uses default
+    # writer:   { provider: openai, model: "<creative-model>", temperature: 0.9 }
+    # auditor:  { provider: local,  model: "<cheap-model>",    temperature: 0 }
+    # observer: { provider: local,  model: "<cheap-model>",    temperature: 0 }
+  contextWindow:               # used by the token budget
+    # "<model-name>": 128000
+
+memory:                        # what the writer is reminded of from earlier chapters
+  chunkLength: { words: 250, characters: 500 }   # passage size, by the book's length unit
+  passages: 6                  # past passages recalled per chapter, at most
+  facts: 12                    # state facts (events, knowledge, notes, rules), at most
+  arcLength: 10                # every this many chapters, write an arc summary
+
+context:                       # how the writer's prompt is kept inside the model's window
+  reserveTokens: 2000          # kept free for the prompt's own instructions and the plan
+  defaultWindow: 32000         # for models not listed in models.contextWindow
+  defaultOutputTokens: 4096    # output cap when neither the route nor agent supplies one
+  charsPerToken: {}            # token estimate per script, e.g. { latin: 4, han: 1 }
+
+pipeline:
+  file: pipeline.yaml
+  maxRevisions: 1
+  requireEvidence: true        # every state change quotes the current chapter
+  blockingIssues: require-approval  # require-approval | reject | allow
+  requiredAuditDimensions: [] # major/blocking issues in these dimensions cannot be waived
+
+ask:                         # storyloom ask: questions and tasks in your own words
+  maxSteps: 8                # tool rounds per question
+  maxToolOutput: 12000       # characters of one tool reply the model sees

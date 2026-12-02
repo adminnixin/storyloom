@@ -1,0 +1,25 @@
+# Book settings. Edit them freely.
+title: ""
+
+# The language the book is written in, as a BCP-47 tag: en, zh-Hans, ja, es, ar, pt-BR, ...
+language: en
+
+genre: null
+
+# Your name as it should appear on exported e-books, or null.
+author: null
+
+# autonomous: the pipeline writes and commits on its own
+# assisted:   it stops for your approval before each commit
+# copilot:    you write; the agents only plan, audit and track the story state
+mode: assisted
+
+# auto = words for languages written with spaces; characters for Chinese, Japanese,
+# Korean, Thai, Lao, Khmer and Myanmar. Or set words / characters yourself.
+lengthUnit: auto
+
+target:
+  chapters: null                            # how many chapters you plan, or null
+  chapterLength: { min: 2000, max: 3500 }   # a range, in the length unit above
+
+created: null

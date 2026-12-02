@@ -1,0 +1,25 @@
+{
+  "id": "resp_0002",
+  "object": "response",
+  "status": "completed",
+  "model": "test-model",
+  "output": [
+    {
+      "id": "msg_c",
+      "type": "message",
+      "role": "assistant",
+      "phase": "commentary",
+      "status": "completed",
+      "content": [{ "type": "output_text", "text": "Let me plan the scene first.", "annotations": [] }]
+    },
+    {
+      "id": "msg_f",
+      "type": "message",
+      "role": "assistant",
+      "phase": "final_answer",
+      "status": "completed",
+      "content": [{ "type": "output_text", "text": "雨が降っていた。", "annotations": [] }]
+    }
+  ],
+  "usage": { "input_tokens": 10, "output_tokens": 12, "total_tokens": 22 }
+}

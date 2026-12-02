@@ -1,0 +1,39 @@
+# Code checks. They run before the LLM audit, cost nothing and never guess.
+# Every field is optional: leave one out and the default shown here is used.
+# severity: blocking | major | minor. Blocking issues send the draft to the reviser.
+checks:
+  language:                 # the prose is in the book's script (catches drift into English)
+    enabled: true
+    severity: blocking      # when the whole chapter is in another script
+    minShare: 0.7           # share of paragraphs that must be in the book's script
+    paragraphShare: 0.5     # a paragraph is foreign below this share of letters in the script
+    paragraphSeverity: major  # a foreign paragraph in an otherwise fine chapter
+    minLetters: 20          # paragraphs with fewer letters are not judged
+    maxReports: 5
+
+  lexicon:                  # phrases from lexicons/<lang>/cliches.txt
+    enabled: true
+    severity: minor
+    maxReports: 10
+
+  openers:                  # sentences that start the same way
+    enabled: true
+    severity: minor
+    minCount: 3             # a word from overused-openers.txt used this often
+    maxShare: 0.25          # any first word that starts more than 25% of sentences
+    minSentences: 20        # (the 25% rule needs at least this many sentences)
+
+  repetition:               # passages copied from recent chapters or within the draft
+    enabled: true
+    severity: major
+    length: { words: 8, characters: 16 }   # how long a repeat must be
+    chapters: 3             # how many earlier chapters to compare with
+    maxReports: 5
+
+  dialogue:                 # share of the text in dialogue; null turns a bound off
+    enabled: true
+    severity: minor
+    min: null
+    max: 0.8
+    quotes: ["“”", "«»", "„“", "「」", "『』", '""', "‹›"]
+    dashes: ["—", "―"]      # a paragraph starting with one of these is dialogue

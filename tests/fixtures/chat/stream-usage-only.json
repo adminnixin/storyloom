@@ -1,0 +1,5 @@
+[
+  { "id": "chatcmpl-u1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": { "role": "assistant" }, "finish_reason": null }] },
+  { "id": "chatcmpl-u1", "object": "chat.completion.chunk", "model": "test-model", "choices": [{ "index": 0, "delta": {}, "finish_reason": "stop" }] },
+  { "id": "chatcmpl-u1", "object": "chat.completion.chunk", "model": "test-model", "choices": [], "usage": { "prompt_tokens": 9, "completion_tokens": 25, "total_tokens": 34 } }
+]

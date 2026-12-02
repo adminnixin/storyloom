@@ -1,0 +1,46 @@
+{
+  "name": "storyloom",
+  "version": "0.2.0",
+  "description": "An open-source, language-agnostic AI agent for writing long fiction.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "storyloom": "./dist/cli/index.js"
+  },
+  "files": [
+    "dist",
+    "defaults",
+    "locales"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "storyloom": "node src/cli/index.ts",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:live": "vitest run --config vitest.live.config.ts",
+    "desktop": "pnpm --filter @storyloom/desktop start",
+    "desktop:release": "pnpm --filter @storyloom/desktop release"
+  },
+  "dependencies": {
+    "commander": "^15.0.0",
+    "gray-matter": "^4.0.3",
+    "openai": "^7.38.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^22.20.5",
+    "eslint": "^10.13.0",
+    "eslint-config-prettier": "^10.1.8",
+    "prettier": "^3.9.10",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.71.2",
+    "vitest": "^5.0.5"
+  }
+}

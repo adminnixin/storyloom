@@ -1,0 +1,17 @@
+{
+  "id": "resp_0003",
+  "object": "response",
+  "status": "incomplete",
+  "model": "test-model",
+  "incomplete_details": { "reason": "max_output_tokens" },
+  "output": [
+    {
+      "id": "msg_0003",
+      "type": "message",
+      "role": "assistant",
+      "status": "incomplete",
+      "content": [{ "type": "output_text", "text": "The storm rolled in over the ", "annotations": [] }]
+    }
+  ],
+  "usage": { "input_tokens": 20, "output_tokens": 8, "total_tokens": 28 }
+}

@@ -1,0 +1,6 @@
+packages:
+  - desktop
+
+# Electron downloads its binary in an install script; allow only that one.
+onlyBuiltDependencies:
+  - electron

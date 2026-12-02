@@ -1,0 +1,13 @@
+{
+  "id": "chatcmpl-0003",
+  "object": "chat.completion",
+  "model": "test-model",
+  "choices": [
+    {
+      "index": 0,
+      "message": { "role": "assistant", "content": "The caravan crossed the dunes and" },
+      "finish_reason": "length"
+    }
+  ],
+  "usage": { "prompt_tokens": 50, "completion_tokens": 16, "total_tokens": 66 }
+}
